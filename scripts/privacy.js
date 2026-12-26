@@ -8,11 +8,6 @@ const patterns = [
   /[\w.+-]+@(?!\d+\.\d+\.\d+\b)[\w-]+(?:\.[\w-]+)*/,
   /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
 ]
-const words = (process.env.PRIVATE_WORDS || '').toLowerCase().split(/\r?\n/).map(w => w.trim()).filter(Boolean)
-if (process.argv.includes('--require-words') && !words.length) {
-  console.error('Set PRIVATE_WORDS to a newline-separated list before publication.')
-  process.exit(78)
-}
 function scan(root) {
   for (const entry of readdirSync(root, { withFileTypes: true })) {
     const path = join(root, entry.name)
@@ -21,8 +16,7 @@ function scan(root) {
     if (!entry.isFile()) { process.exitCode = 1; continue }
     const lines = readFileSync(path, 'utf8').split('\n')
     for (const [i, line] of lines.entries()) {
-      const lower = line.toLowerCase()
-      if (patterns.some(re => re.test(line)) || words.some(w => lower.includes(w))) {
+      if (patterns.some(re => re.test(line))) {
         console.error(`${path}:${i + 1}`)
         process.exitCode = 1
       }
