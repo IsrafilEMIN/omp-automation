@@ -1,0 +1,7 @@
+.example-data/
+dist/
+.*.bun-build
+*.sqlite*
+*.db*
+*.jsonl
+.DS_Store
