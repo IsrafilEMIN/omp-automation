@@ -1,0 +1,153 @@
+{
+  "base": {
+    "id": "demo",
+    "name": "Demo job",
+    "trigger": { "type": "every", "every": "1h" },
+    "steps": [{ "id": "greet", "type": "set", "value": "hello" }]
+  },
+  "shell": {
+    "id": "shell-demo",
+    "name": "Shell demo",
+    "trigger": { "type": "every", "every": "5m" },
+    "steps": [{ "id": "run", "type": "shell", "command": "printf ok" }]
+  },
+  "promptCommand": {
+    "id": "prompt-demo",
+    "name": "Prompt demo",
+    "trigger": { "type": "every", "every": "5m" },
+    "steps": [{ "id": "ask", "type": "prompt", "prompt": "say hello", "command": "printf hello" }]
+  },
+  "sandboxInputs": {
+    "limit": { "type": "number", "description": "How many", "min": 1, "max": 10, "default": 3 },
+    "extra": { "type": "number", "description": "One more", "min": 0, "max": 5 }
+  },
+  "inputs": {
+    "defaults": { "limit": 3 },
+    "given": { "limit": 4, "extra": 2.5 },
+    "result": { "limit": 4, "extra": 2.5 },
+    "min": 1,
+    "max": 10,
+    "tooLow": 0.9,
+    "tooHigh": 11
+  },
+  "cadence": {
+    "every": "5m",
+    "intervalMs": 300000
+  },
+  "relativeAt": "in 20 minutes",
+  "template": {
+    "schema": 1,
+    "id": "tpl-demo",
+    "version": 1,
+    "name": "Template demo",
+    "description": "Generic fixture template",
+    "defaults": { "word": "hello" },
+    "required_config": ["tag"],
+    "trigger": { "type": "cron", "cron": "0 9 * * 1", "tz": "UTC" },
+    "steps": [{ "id": "write", "type": "set", "value": "{{config.word}}-{{config.tag}}" }]
+  },
+  "templateExpected": {
+    "title": "Template demo",
+    "description": "Generic fixture template",
+    "defaults": { "word": "hello" },
+    "required_config": ["tag"],
+    "value": "hello-v1"
+  },
+  "configApproval": {
+    "id": "legacy-approval",
+    "name": "Legacy approval",
+    "trigger": { "type": "every", "every": "1h" },
+    "steps": [{
+      "id": "ask",
+      "type": "approval",
+      "server": "phone",
+      "create_tool": "create",
+      "get_tool": "get",
+      "request": { "title": "Go?" },
+      "binding": "{{steps.bind.digest}}"
+    }]
+  },
+  "invalid": {
+    "unknownField": {
+      "raw": {
+        "id": "demo",
+        "name": "Demo process",
+        "trigger": { "type": "every", "every": "1h" },
+        "steps": [{ "id": "greet", "type": "set", "value": "hello" }],
+        "surprise": true
+      },
+      "detail": "unknown job field surprise"
+    },
+    "stepTemplate": {
+      "raw": {
+        "id": "demo",
+        "name": "Demo process",
+        "trigger": { "type": "every", "every": "1h" },
+        "steps": [
+          { "id": "prep", "type": "set", "value": "hello" },
+          { "id": "send", "type": "shell", "command": "echo {{steps.prep}}" }
+        ]
+      },
+      "detail": "send"
+    },
+    "duplicateStep": {
+      "raw": {
+        "id": "demo",
+        "name": "Demo process",
+        "trigger": { "type": "every", "every": "1h" },
+        "steps": [
+          { "id": "same", "type": "set", "value": 1 },
+          { "id": "same", "type": "set", "value": 2 }
+        ]
+      },
+      "detail": "duplicate step id"
+    },
+    "pastAt": {
+      "raw": {
+        "id": "demo",
+        "name": "Demo process",
+        "trigger": { "type": "at", "at": "2000-01-01T00:00:00Z" },
+        "steps": [{ "id": "greet", "type": "set", "value": "hello" }]
+      },
+      "detail": "future"
+    },
+    "badInputSpec": {
+      "raw": {
+        "id": "demo",
+        "name": "Demo process",
+        "trigger": { "type": "every", "every": "1h" },
+        "inputs": { "limit": { "type": "number", "description": "How many", "min": 1, "max": 10, "extra": true } },
+        "steps": [{ "id": "greet", "type": "set", "value": "hello" }]
+      },
+      "detail": "unknown input limit field extra"
+    }
+  },
+  "templateShell": {
+    "id": "shell-tpl",
+    "name": "Shell template",
+    "required_config": ["word"],
+    "trigger": { "type": "every", "every": "10m" },
+    "steps": [{ "id": "say", "type": "shell", "command": "printf '{{config.word}}'" }]
+  },
+  "ends": {
+    "inclusive": true,
+    "blocked": true
+  },
+  "errors": {
+    "requiredTag": "requires config.tag",
+    "noTemplate": "no job template named",
+    "configReadOnly": "read-only",
+    "needsApproval": "approval",
+    "unknownField": "unknown job field",
+    "stepTemplate": "command cannot contain",
+    "duplicateStep": "duplicate step id",
+    "pastAt": "future",
+    "inputType": "must be a number",
+    "inputRange": "must be from 1 to 10",
+    "inputUnknown": "unknown input",
+    "shadow": "same name",
+    "collision": "same job id",
+    "invalidFile": "is invalid",
+    "denied": "was not approved"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "job_id": "nightly-report",
+  "create_job_id": "create:agent-job",
+  "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "other_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "summary": "deploy release 1",
+  "ttl_ms": 60000,
+  "long_ttl_ms": 600000,
+  "poll_ms": 25,
+  "timeout_ms": 2000,
+  "chat": "chat-main",
+  "message_text": "please deliver the report",
+  "second_message_text": "second note",
+  "result": {"status": "delivered"},
+  "lease_ms": 60000,
+  "notice": {
+    "prefix": "approval:",
+    "text": "approval waiting: deploy release 1",
+    "action": "answer the approval on your phone"
+  },
+  "states": {
+    "waiting": "waiting",
+    "approved": "approved",
+    "denied": "denied",
+    "expired": "expired",
+    "done": "done"
+  },
+  "single": {
+    "response": {
+      "decision": "approved",
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ticket": "t-1"
+    },
+    "output": {
+      "status": "approved",
+      "decision": "approved",
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "response": {
+        "decision": "approved",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "ticket": "t-1"
+      }
+    }
+  },
+  "legacy": {
+    "server": "legacy",
+    "create_tool": "asks_create",
+    "get_tool": "asks_get",
+    "request": {"title": "Go on?", "kind": "yes_no"},
+    "ask_id": "int_APPROVAL_1",
+    "ask_id_two": "int_APPROVAL_2",
+    "open": {"id": "int_APPROVAL_1", "status": "open"},
+    "wrong_id": {"id": "int_WRONG", "status": "yes"},
+    "denied": {"id": "int_APPROVAL_1", "status": "no"},
+    "approved": {"id": "int_APPROVAL_1", "status": "yes"},
+    "output_keys": ["ask", "ask_id", "digest", "status"]
+  },
+  "invalid": {
+    "approval": [
+      {"case": "past until", "code": 78, "detail": "until"},
+      {"case": "missing settings", "code": 78, "detail": "approval_server"},
+      {"case": "empty summary", "code": 78, "detail": "summary"},
+      {"case": "unknown option", "code": 78, "detail": "approval option"},
+      {"case": "partial legacy", "code": 78, "detail": "create_tool"},
+      {"case": "bad request", "code": 78, "detail": "request"},
+      {"case": "bad poll", "code": 78, "detail": "poll_ms"},
+      {"case": "bad timeout", "code": 78, "detail": "timeout_ms"},
+      {"case": "empty digest", "code": 78, "detail": "digest"},
+      {"case": "empty job", "code": 78, "detail": "jobId"}
+    ],
+    "message": [
+      {"case": "empty chat", "code": 78, "detail": "chat"},
+      {"case": "empty text", "code": 78, "detail": "message text"},
+      {"case": "past until", "code": 78, "detail": "until"},
+      {"case": "empty job", "code": 78, "detail": "jobId"}
+    ],
+    "done": [
+      {"case": "unknown id", "code": 78, "detail": "unknown message"},
+      {"case": "bad result", "code": 78, "detail": "result"},
+      {"case": "wrong lease", "code": 75, "detail": "lease"}
+    ],
+    "status": {"code": 2, "detail": "unknown wait"},
+    "claim": {"code": 75, "detail": "no message"}
+  }
+}

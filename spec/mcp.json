@@ -1,0 +1,71 @@
+{
+  "errors": {
+    "settings": 78,
+    "failed": 1,
+    "unreachable": 69,
+    "timeout": 124
+  },
+  "protocol": {
+    "version": "2025-06-18",
+    "client": "omp-automation",
+    "methods": ["initialize", "notifications/initialized", "tools/call"]
+  },
+  "results": {
+    "text_json": {"ok": true},
+    "structured": {"a": 1},
+    "plain": "line1\nline2",
+    "raw_empty": {"content": []},
+    "error_text": "Denied by policy",
+    "error_structured": "sealed",
+    "rpc_error": "no such tool",
+    "noisy": {"noisy": true},
+    "http_sse": {"sse": true},
+    "http_echo": {"hello": "é"}
+  },
+  "expand": {
+    "env": {
+      "SET": "from-env",
+      "DEF": "fallback",
+      "MISS": "${MCP_TEST_MISSING}",
+      "DEF_EMPTY": "fallback",
+      "DYNAMIC": "dyn",
+      "MCP_TEST_REMOVE": "<absent>",
+      "BARE": "from-env",
+      "BARE_UNSET": "MCP_TEST_UNSET_NAME"
+    },
+    "cwd_default": "data_dir",
+    "cwd_expanded": "subdir"
+  },
+  "timeout": {"ms": 120},
+  "http": {
+    "session": "session-1",
+    "protocol": "2025-06-18",
+    "no_response_tools": ["empty_json", "wrong_id", "sse_notifications"]
+  },
+  "oauth": {
+    "code": "local-code",
+    "client_id": "static-client",
+    "client_secret": "local-secret",
+    "scope": "tools",
+    "access": "access-1",
+    "refresh": "refresh-1",
+    "access2": "access-2",
+    "refresh2": "refresh-2",
+    "access3": "access-3",
+    "refresh3": "refresh-3",
+    "dynamic_client": "dynamic-client",
+    "redirect_ipv6": "http://[::1]:12345/callback"
+  },
+  "expired": {
+    "valid": [],
+    "expired_no_refresh": ["oauth"],
+    "refreshable": [],
+    "refresh_expired": ["oauth"],
+    "missing_oauth": ["oauth"],
+    "malformed": [],
+    "url_changed": ["oauth"],
+    "disabled": [],
+    "top_missing": ["top"]
+  },
+  "permission": "600"
+}

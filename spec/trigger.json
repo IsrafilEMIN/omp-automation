@@ -1,0 +1,47 @@
+{
+  "now": "2026-01-01T00:00:00Z",
+  "cases": [
+    ["epoch seconds", {"type":"at","at":1767225601}, "2026-01-01T00:00:01Z"],
+    ["epoch milliseconds", {"type":"at","at":"1767225600123"}, "2026-01-01T00:00:00.123Z"],
+    ["local wall clock", {"type":"at","at":"2026-01-01 12:30","tz":"Asia/Kathmandu"}, "2026-01-01T06:45:00Z"],
+    ["explicit offset wins", {"type":"at","at":"2026-01-01T01:00:05.123-0430","tz":"Europe/London"}, "2026-01-01T05:30:05.123Z"],
+    ["relative", {"type":"at","at":"in 20 minutes"}, "2026-01-01T00:20:00Z"],
+    ["relative fires once", {"type":"at","at":"in 20 minutes"}, null, "2025-12-31T23:00:00Z"],
+    ["completed at stays done", {"type":"at","at":"2025-01-01T00:00:00Z"}, null, "2025-01-01T00:00:00Z"],
+    ["fractional seconds", {"type":"every","every":0.125}, "2026-01-01T00:00:00.125Z"],
+    ["legacy interval", {"type":"every","interval":"1.5 hrs"}, "2026-01-01T01:30:00Z"],
+    ["skip missed ticks without drift", {"type":"every","every":"5m"}, "2026-01-01T00:03:00Z", "2025-12-31T23:43:00Z"],
+    ["skip exact elapsed tick", {"type":"every","every":10}, "2026-01-01T00:00:10Z", "2025-12-31T23:59:50Z"],
+    ["end inclusive", {"type":"every","every":"1d"}, "2026-01-02T00:00:00Z", null, "2026-01-02T00:00:00Z"],
+    ["past end", {"type":"at","at":"in 2 hours"}, null, null, "2026-01-01T01:00:00Z"],
+    ["cron after end", {"type":"cron","cron":"0 9 * * *"}, null, null, "2026-01-01T08:59:59Z"],
+    ["Sunday alias", {"type":"cron","cron":"0 9 * * 7","tz":"America/New_York"}, "2026-01-04T14:00:00Z"],
+    ["restricted days use OR", {"type":"cron","cron":"0 9 31 * 5"}, "2026-01-02T09:00:00Z"],
+    ["sorted steps ranges lists", {"type":"cron","cron":"45,0-30/10 0/2 * * 1-5"}, "2026-01-01T00:10:00Z"],
+    ["skip spring gap", {"type":"cron","cron":"30 2 8-9 3 *","tz":"America/New_York"}, "2026-03-09T06:30:00Z"],
+    ["fall back runs once", {"type":"cron","cron":"30 1 * * *","tz":"America/New_York"}, "2026-11-02T06:30:00Z", "2026-11-01T05:30:00Z"],
+    ["leap years", {"type":"cron","cron":"0 0 29 2 *"}, "2028-02-29T00:00:00Z"]
+  ],
+  "invalid": [
+    {"type":"at","at":"2026-02-30T09:00"},
+    {"type":"at","at":"2026-02-29T09:00Z"},
+    {"type":"at","at":"2026-01-01T24:00Z"},
+    {"type":"at","at":"2026-03-08T02:15","tz":"America/New_York"},
+    {"type":"at","at":"in 0 minutes"},
+    {"type":"every","every":"1s","extra":true},
+    {"type":"every","every":0},
+    {"type":"every","every":"0.0001s"},
+    {"type":"every","every":"10 months"},
+    {"type":"every","every":"1h","tz":"Not/AZone"},
+    {"type":"cron","cron":"* * * *"},
+    {"type":"cron","cron":"*/0 0 * * *"},
+    {"type":"cron","cron":"0 0 31 4 *"},
+    {"type":"cron","cron":"0 0 * * 8"},
+    {"type":"cron","cron":"0 1-3-5 * * *"}
+  ],
+  "rejected": [
+    [{"type":"at","at":"2025-12-31T23:59:59Z"}],
+    [{"type":"every","every":1},"2026-02-30T00:00:00Z"]
+  ],
+  "error": 78
+}

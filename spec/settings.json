@@ -1,0 +1,14 @@
+{
+  "data_dir": ["path", "~/.local/share/omp-automation"],
+  "source_dirs": ["paths", []],
+  "agent_jobs_dir": ["path"],
+  "mcp_config": ["path"],
+  "mcp_auth_file": ["path"],
+  "prompt_command": ["string"],
+  "approval_server": ["string"],
+  "approval_tool": ["string"],
+  "alert": ["string"],
+  "max_parallel": ["positive", 4],
+  "allow_overlap": ["boolean", false],
+  "log_days": ["positive", 30]
+}

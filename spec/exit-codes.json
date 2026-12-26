@@ -1,0 +1,14 @@
+{
+  "0": ["done", "nothing to do"],
+  "1": ["failed", "read the failures and fix them"],
+  "2": ["refused", "read the reason before trying again"],
+  "64": ["usage", "see omp-automation help"],
+  "69": ["unreachable", "check the network and address, then retry"],
+  "70": ["crashed", "read the log and fix the program"],
+  "75": ["busy", "try again later"],
+  "77": ["unsafe", "correct the unsafe setting"],
+  "78": ["settings", "correct the named setting"],
+  "124": ["timeout", "read the log, then retry"],
+  "130": ["interrupted", "check history before retrying"],
+  "143": ["stopped", "check history before restarting"]
+}

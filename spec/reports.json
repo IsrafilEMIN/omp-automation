@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "program": "omp-automation",
+  "notice": {
+    "id": "approval:k1",
+    "text": "approval waiting: deploy",
+    "action": "answer the approval on your phone"
+  },
+  "log_days": 2,
+  "log": {
+    "entries": [
+      {"age_hours": 49, "level": "info", "run": "r1", "block": "prep", "text": "old entry"},
+      {"age_hours": 3, "level": "warning", "run": "r2", "block": "save", "text": "recent wait"},
+      {"age_hours": 1, "level": "error", "run": "r1", "block": "send", "text": "recent failure"}
+    ],
+    "run_filter": {"run": "r1", "texts": ["recent failure"]},
+    "last": {"count": 2, "texts": ["recent failure", "followed entry"]},
+    "follow": {"level": "info", "run": "r9", "block": "watch", "text": "followed entry"}
+  },
+  "alert": {
+    "begin_event": "begin",
+    "end_event": "end",
+    "retry_exit": 7
+  }
+}

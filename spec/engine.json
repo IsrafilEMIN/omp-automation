@@ -1,0 +1,46 @@
+{
+  "basic": {
+    "state": "succeeded",
+    "step_state": "ok",
+    "output": "kept",
+    "version": 1,
+    "trigger": "manual"
+  },
+  "memory": {
+    "value": "kept",
+    "state": "succeeded"
+  },
+  "wait": {
+    "chat": "engine-test",
+    "text": "hello from the test",
+    "result": {"received": true},
+    "step_state": "waiting",
+    "resumed_state": "succeeded"
+  },
+  "busy": {
+    "code": 75
+  },
+  "expired": {
+    "state": "failed",
+    "suffix": "expired"
+  },
+  "failure": {
+    "state": "failed",
+    "notice_prefix": "failed:",
+    "other_state": "succeeded"
+  },
+  "recovery": {
+    "safe_state": "succeeded",
+    "never_error": "interrupted; no blind repeat",
+    "claim_error": "interrupted before start",
+    "failed_state": "failed"
+  },
+  "missed": {
+    "notice_prefix": "missed:",
+    "log_text": "missed run at"
+  },
+  "history": {
+    "limit": 1,
+    "length": 1
+  }
+}
