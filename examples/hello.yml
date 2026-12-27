@@ -1,0 +1,7 @@
+id: hello
+name: Local greeting
+trigger: {type: every, every: 1h}
+steps:
+  - id: greeting
+    type: shell
+    command: printf 'hello from the scheduler'

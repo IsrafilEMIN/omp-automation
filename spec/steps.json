@@ -1,0 +1,123 @@
+{
+  "valid": [
+    {"id": "template", "step": {"id": "prep", "type": "template", "value": "hello"}},
+    {"id": "set", "step": {"id": "prep", "type": "set", "value": "hello"}},
+    {"id": "set-keyed", "step": {"id": "prep", "type": "set", "key": "current", "value": {"a": 1}}},
+    {"id": "shell", "step": {"id": "prep", "type": "shell", "command": "printf ok"}},
+    {"id": "mcp", "step": {"id": "prep", "type": "mcp", "server": "phone", "tool": "ask", "args": {"text": "hi"}}},
+    {"id": "digest", "step": {"id": "prep", "type": "digest", "from": "prior", "fields": ["id", "total"]}},
+    {"id": "extract-path", "step": {"id": "prep", "type": "extract", "from": "prior", "path": "items[0].name"}},
+    {"id": "extract-regex", "step": {"id": "prep", "type": "extract", "from": "prior", "regex": "[a-z]+"}},
+    {"id": "assert", "step": {"id": "prep", "type": "assert", "condition": {"path": "steps.prior", "op": "eq", "value": 2}}},
+    {"id": "approval", "step": {"id": "prep", "type": "approval", "summary": "Run it?", "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}},
+    {"id": "approval-legacy", "step": {"id": "prep", "type": "approval", "server": "phone", "create_tool": "create", "get_tool": "get", "request": {"title": "Go?"}, "binding": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}},
+    {"id": "prompt-live", "step": {"id": "prep", "type": "prompt", "prompt": "Hello", "mode": "live"}},
+    {"id": "prompt-cwd", "step": {"id": "prep", "type": "prompt", "prompt": "Hello", "cwd": "work"}},
+    {"id": "live-message", "step": {"id": "prep", "type": "live_message", "chat": "default", "text": "Hello"}},
+    {"id": "retry-safe", "step": {"id": "prep", "type": "set", "value": 1, "retry_on_crash": "safe", "when": {"path": "inputs.ready", "op": "truthy"}}}
+  ],
+  "invalid": [
+    {"step": {"id": "prep", "type": "unknown"}, "code": 78, "detail": "unknown step type"},
+    {"step": {"type": "set", "value": 1}, "code": 78, "detail": "step id"},
+    {"step": {"id": "Bad", "type": "set", "value": 1}, "code": 78, "detail": "step id"},
+    {"step": {"id": "prep", "type": "set", "value": 1, "surprise": true}, "code": 78, "detail": "surprise"},
+    {"step": {"id": "prep", "type": "set", "value": 1, "timeout_ms": 0}, "code": 78, "detail": "timeout_ms"},
+    {"step": {"id": "prep", "type": "set", "value": 1, "retry_on_crash": "maybe"}, "code": 78, "detail": "retry_on_crash"},
+    {"step": {"id": "prep", "type": "set", "value": 1, "when": {"path": "steps.a", "op": "wat"}}, "code": 78, "detail": "condition.op"},
+    {"step": {"id": "prep", "type": "set", "value": 1, "when": "steps.a"}, "code": 78, "detail": "condition"},
+    {"step": {"id": "prep", "type": "set"}, "code": 78, "detail": "value"},
+    {"step": {"id": "prep", "type": "set", "value": 1, "key": ""}, "code": 78, "detail": "key"},
+    {"step": {"id": "prep", "type": "template"}, "code": 78, "detail": "value"},
+    {"step": {"id": "prep", "type": "shell", "command": " "}, "code": 78, "detail": "command"},
+    {"step": {"id": "prep", "type": "shell", "command": "echo {{steps.prep}}"}, "code": 78, "detail": "command cannot contain"},
+    {"step": {"id": "prep", "type": "shell", "command": "echo {{ inputs.limit }}"}, "code": 78, "detail": "command cannot contain"},
+    {"step": {"id": "prep", "type": "shell", "command": "echo ok", "env": []}, "code": 78, "detail": "env"},
+    {"step": {"id": "prep", "type": "shell", "command": "echo ok", "env": {"BAD-KEY": "x"}}, "code": 78, "detail": "env key"},
+    {"step": {"id": "prep", "type": "shell", "command": "echo ok", "env": {"LD_PRELOAD": "x"}}, "code": 78, "detail": "env key"},
+    {"step": {"id": "prep", "type": "mcp", "tool": "ask"}, "code": 78, "detail": "mcp server"},
+    {"step": {"id": "prep", "type": "mcp", "server": "phone"}, "code": 78, "detail": "mcp tool"},
+    {"step": {"id": "prep", "type": "digest"}, "code": 78, "detail": "digest from"},
+    {"step": {"id": "prep", "type": "digest", "from": "prior", "fields": [1]}, "code": 78, "detail": "digest fields"},
+    {"step": {"id": "prep", "type": "extract", "path": "a"}, "code": 78, "detail": "extract from"},
+    {"step": {"id": "prep", "type": "extract", "from": "prior"}, "code": 78, "detail": "path or regex"},
+    {"step": {"id": "prep", "type": "extract", "from": "prior", "regex": "("}, "code": 78, "detail": "regex is invalid"},
+    {"step": {"id": "prep", "type": "assert"}, "code": 78, "detail": "condition"},
+    {"step": {"id": "prep", "type": "assert", "condition": {"path": "a", "op": "eq", "value": 1}, "message": 7}, "code": 78, "detail": "message"},
+    {"step": {"id": "prep", "type": "approval", "summary": "Go?"}, "code": 78, "detail": "digest"},
+    {"step": {"id": "prep", "type": "approval", "digest": "abc"}, "code": 78, "detail": "summary"},
+    {"step": {"id": "prep", "type": "approval", "summary": "Go?", "digest": "abc", "server": "phone"}, "code": 78, "detail": "mix"},
+    {"step": {"id": "prep", "type": "approval", "server": "phone", "create_tool": "create", "get_tool": "get", "binding": "abc"}, "code": 78, "detail": "request"},
+    {"step": {"id": "prep", "type": "approval", "server": "phone", "create_tool": "create", "request": {"title": "Go?"}, "binding": "abc"}, "code": 78, "detail": "approval get_tool"},
+    {"step": {"id": "prep", "type": "approval", "summary": "Go?", "digest": "abc", "poll_ms": 999}, "code": 78, "detail": "poll_ms"},
+    {"step": {"id": "prep", "type": "approval", "summary": "Go?", "digest": "abc", "expires_ms": 0}, "code": 78, "detail": "expires_ms"},
+    {"step": {"id": "prep", "type": "prompt"}, "code": 78, "detail": "prompt"},
+    {"step": {"id": "prep", "type": "prompt", "prompt": "Hi", "mode": "later"}, "code": 78, "detail": "mode"},
+    {"step": {"id": "prep", "type": "prompt", "prompt": "Hi", "model": 5}, "code": 78, "detail": "model"},
+    {"step": {"id": "prep", "type": "prompt", "prompt": "Hi", "command": ""}, "code": 78, "detail": "command"},
+    {"step": {"id": "prep", "type": "prompt", "prompt": "Hi", "mode": "live", "command": "true"}, "code": 78, "detail": "live prompt"},
+    {"step": {"id": "prep", "type": "prompt", "prompt": "Hi", "command": "{{inputs.program}}"}, "code": 78, "detail": "command cannot contain templates"},
+    {"step": {"id": "prep", "type": "live_message", "text": "Hi"}, "code": 78, "detail": "chat"},
+    {"step": {"id": "prep", "type": "live_message", "chat": "default"}, "code": 78, "detail": "message text"},
+    {"step": {"id": "prep", "type": "live_message", "chat": "default", "text": "Hi", "expires_ms": -1}, "code": 78, "detail": "expires_ms"}
+  ],
+  "render": [
+    {"name": "object value keeps types", "step": {"id": "t", "type": "template", "value": {"limit": "{{inputs.limit}}", "text": "up to {{inputs.limit}}", "steps": "{{steps}}"}}, "ctx": {"inputs": {"limit": 4}, "steps": {"a": 1}}, "output": {"limit": 4, "text": "up to 4", "steps": {"a": 1}}},
+    {"name": "missing interpolation is empty", "step": {"id": "t", "type": "template", "value": {"a": "x{{missing.value}}y"}}, "ctx": {"steps": {}}, "output": {"a": "xy"}},
+    {"name": "object interpolation becomes json", "step": {"id": "t", "type": "template", "value": "v={{steps.obj}}"}, "ctx": {"steps": {"obj": {"a": 1}}}, "output": "v={\"a\":1}"},
+    {"name": "whole value can be false or zero", "step": {"id": "t", "type": "template", "value": {"zero": "{{inputs.zero}}", "no": "{{inputs.no}}"}}, "ctx": {"inputs": {"zero": 0, "no": false}}, "output": {"zero": 0, "no": false}}
+  ],
+  "set": [
+    {"name": "default key uses step id", "step": {"id": "prep", "type": "set", "value": {"x": "{{inputs.n}}"}}, "ctx": {"inputs": {"n": 2}, "memory": {"old": true}}, "memory": {"old": true, "prep": {"x": 2}}, "output": {"x": 2}},
+    {"name": "key replaces memory", "step": {"id": "prep", "type": "set", "key": "state", "value": "new"}, "ctx": {"memory": {"state": "old"}}, "memory": {"state": "new"}, "output": "new"},
+    {"name": "no prior memory", "step": {"id": "prep", "type": "set", "value": null}, "ctx": {}, "memory": {"prep": null}, "output": null}
+  ],
+  "asserts": [
+    {"name": "truthy", "condition": {"path": "steps.a"}, "ctx": {"steps": {"a": 1}}, "pass": true},
+    {"name": "falsy", "condition": {"path": "steps.a", "op": "falsy"}, "ctx": {"steps": {"a": 0}}, "pass": true},
+    {"name": "eq numbers", "condition": {"path": "steps.a", "op": "eq", "value": "{{inputs.n}}"}, "ctx": {"steps": {"a": 2}, "inputs": {"n": 2}}, "pass": true},
+    {"name": "eq order", "condition": {"path": "steps.a", "op": "eq", "value": {"b": 2, "a": 1}}, "ctx": {"steps": {"a": {"a": 1, "b": 2}}}, "pass": true},
+    {"name": "ne", "condition": {"path": "steps.a", "op": "ne", "value": 1}, "ctx": {"steps": {"a": 2}}, "pass": true},
+    {"name": "contains text", "condition": {"path": "steps.a", "op": "contains", "value": "ell"}, "ctx": {"steps": {"a": "hello"}}, "pass": true},
+    {"name": "contains list", "condition": {"path": "steps.a", "op": "contains", "value": {"x": 1}}, "ctx": {"steps": {"a": [{"x": 1}]}}, "pass": true},
+    {"name": "startsWith", "condition": {"path": "steps.a", "op": "startsWith", "value": "he"}, "ctx": {"steps": {"a": "hello"}}, "pass": true},
+    {"name": "matches", "condition": {"path": "steps.a", "op": "matches", "value": "^h.*o$"}, "ctx": {"steps": {"a": "hello"}}, "pass": true},
+    {"name": "lengthEq", "condition": {"path": "steps.a", "op": "lengthEq", "value": 3}, "ctx": {"steps": {"a": [1, 2, 3]}}, "pass": true},
+    {"name": "lengthLte", "condition": {"path": "steps.a", "op": "lengthLte", "value": 2}, "ctx": {"steps": {"a": "ab"}}, "pass": true},
+    {"name": "lengthGte", "condition": {"path": "steps.a", "op": "lengthGte", "value": 2}, "ctx": {"steps": {"a": "ab"}}, "pass": true},
+    {"name": "gt", "condition": {"path": "steps.a", "op": "gt", "value": 1}, "ctx": {"steps": {"a": 2}}, "pass": true},
+    {"name": "gte", "condition": {"path": "steps.a", "op": "gte", "value": 2}, "ctx": {"steps": {"a": 2}}, "pass": true},
+    {"name": "lt", "condition": {"path": "steps.a", "op": "lt", "value": 2}, "ctx": {"steps": {"a": 1}}, "pass": true},
+    {"name": "lte", "condition": {"path": "steps.a", "op": "lte", "value": 1}, "ctx": {"steps": {"a": 1}}, "pass": true},
+    {"name": "failed comparison", "condition": {"path": "steps.a", "op": "gt", "value": 2}, "ctx": {"steps": {"a": 2}}, "pass": false},
+    {"name": "all conditions must pass", "condition": [{"path": "steps.a", "op": "gt", "value": 0}, {"path": "steps.b"}], "ctx": {"steps": {"a": 1, "b": 2}}, "pass": true}
+  ],
+  "digest": [
+    {"name": "canonical fields", "step": {"id": "d", "type": "digest", "from": "prior", "fields": ["b", "a"]}, "ctx": {"steps": {"prior": {"a": 1, "b": 2, "c": 3}}}, "value": {"b": 2, "a": 1}, "fields": ["b", "a"], "digest": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777"},
+    {"name": "whole value when no fields", "step": {"id": "d", "type": "digest", "from": "steps.prior"}, "ctx": {"steps": {"prior": {"a": "{{inputs.x}}"}}}, "value": {"a": "{{inputs.x}}"}, "fields": null}
+  ],
+  "extract": [
+    {"name": "path into list", "step": {"id": "e", "type": "extract", "from": "prior", "path": "items[0].name"}, "ctx": {"steps": {"prior": {"items": [{"name": "first"}]}}}, "output": "first"},
+    {"name": "regex visits nested strings", "step": {"id": "e", "type": "extract", "from": "prior", "regex": "[0-9]+"}, "ctx": {"steps": {"prior": {"a": ["no", {"b": "x42y"}]}}}, "output": "42"}
+  ],
+  "shell": {
+    "env": {"GREETING": "{{inputs.greeting}}", "N": "{{inputs.n}}"},
+    "stdin": "{{steps.data}}",
+    "command": "printf '{\"greeting\":\"%s\",\"n\":\"%s\",\"input\":%s,\"inputs\":%s}' \"$GREETING\" \"$N\" \"$(cat)\" \"$AUTOMATION_INPUTS\"",
+    "inputs": {"greeting": "hi", "n": 5},
+    "data": {"ok": true},
+    "output": {"greeting": "hi", "n": "5", "input": {"ok": true}, "inputs": {"greeting": "hi", "n": 5}}
+  },
+  "prompt": {
+    "steps": [
+      {"id": "fake-omp", "flags": ["-p", "--no-title", "--session-dir", "{{data_dir}}/sessions", "--session-id", "{{session_id}}", "--max-time", "60"], "model": "test/m", "tools": "read", "approval_mode": "auto", "prompt": "Say hi to {{inputs.who}}", "who": "Ada"},
+      {"id": "custom", "command_extra": ["--mode", "ask"], "prompt": "custom prompt"}
+    ]
+  },
+  "waits": {
+    "approval_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "summary": "Run {{inputs.name}}?",
+    "name": "report",
+    "chat": "default",
+    "message": "Hello {{inputs.name}}"
+  }
+}

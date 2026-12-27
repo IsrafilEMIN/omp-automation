@@ -1,0 +1,2 @@
+data_dir: ./.example-data
+source_dirs: [./examples]

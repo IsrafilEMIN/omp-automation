@@ -1,0 +1,13 @@
+{
+  "name": "omp-automation",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "bun@1.4.2",
+  "scripts": {
+    "build": "bun steps/generate.js && bun build --compile --no-compile-autoload-dotenv --no-compile-autoload-bunfig ./cli.js --outfile dist/omp-automation",
+    "package": "bun run build && bun scripts/package.js",
+    "check": "bun scripts/privacy.js && bun scripts/check.js"
+  }
+}

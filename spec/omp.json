@@ -1,0 +1,126 @@
+{
+  "program": "omp-automation",
+  "config_env": "OMP_AUTOMATION_CHAT_CONFIG",
+  "worker_env": "OMP_AUTOMATION_WORKER",
+  "worker_value": "1",
+  "default_chat": "default",
+  "status_timeout_ms": 2000,
+  "status_failed_text": "omp-automation status did not answer",
+  "poll_interval_ms": 1000,
+  "config_path": "/tmp/omp-automation-config.yml",
+  "tool_count": 11,
+  "load_mode": "essential",
+  "tools": [
+    {
+      "name": "automation_list",
+      "params": {},
+      "argv": ["list"],
+      "response": [{ "id": "demo", "paused": false }]
+    },
+    {
+      "name": "automation_get",
+      "params": { "id": "demo" },
+      "argv": ["get", "demo"],
+      "response": { "id": "demo", "name": "Demo" }
+    },
+    {
+      "name": "automation_create",
+      "params": { "workflow": "{ \"id\": \"demo\", \"name\": \"Demo\" }" },
+      "argv": ["create", "{\"id\":\"demo\",\"name\":\"Demo\"}"],
+      "response": { "id": "demo", "created": true }
+    },
+    {
+      "name": "automation_update",
+      "params": { "id": "demo", "workflow": "{ \"id\": \"demo\", \"name\": \"Updated\" }" },
+      "argv": ["change", "demo", "{\"id\":\"demo\",\"name\":\"Updated\"}"],
+      "response": { "id": "demo", "version": 2 }
+    },
+    {
+      "name": "automation_pause",
+      "params": { "id": "demo" },
+      "argv": ["pause", "demo"],
+      "response": { "id": "demo", "paused": true }
+    },
+    {
+      "name": "automation_resume",
+      "params": { "id": "demo" },
+      "argv": ["resume", "demo"],
+      "response": { "id": "demo", "paused": false }
+    },
+    {
+      "name": "automation_delete",
+      "params": { "id": "demo" },
+      "argv": ["delete", "demo"],
+      "response": { "id": "demo", "deleted": true }
+    },
+    {
+      "name": "automation_run",
+      "params": { "id": "demo" },
+      "argv": ["run", "demo"],
+      "response": { "id": "run-1", "state": "done" }
+    },
+    {
+      "name": "automation_run",
+      "params": { "id": "demo", "inputs": { "count": 2 } },
+      "argv": ["run", "demo", "--inputs", "{\"count\":2}"],
+      "response": { "id": "run-2", "state": "done" }
+    },
+    {
+      "name": "automation_history",
+      "params": { "id": "demo", "limit": 5 },
+      "argv": ["history", "demo", "--limit", "5"],
+      "response": [{ "id": "run-1", "state": "done" }]
+    },
+    {
+      "name": "automation_templates",
+      "params": {},
+      "argv": ["templates"],
+      "response": [{ "name": "hello" }]
+    },
+    {
+      "name": "automation_install_template",
+      "params": { "name": "hello", "config": "{ \"who\": \"world\" }", "start": true },
+      "argv": ["install", "hello", "--values", "{\"who\":\"world\"}", "--start"],
+      "response": { "id": "hello", "paused": false }
+    }
+  ],
+  "status_cases": [
+    {
+      "name": "ok hides warnings",
+      "code": 0,
+      "stdout": "{\"format\":1,\"program\":\"omp-automation\",\"state\":\"ok\",\"facts\":[],\"messages\":[]}",
+      "warnings": []
+    },
+    {
+      "name": "attention shows each message with action",
+      "code": 1,
+      "stdout": "{\"format\":1,\"program\":\"omp-automation\",\"state\":\"attention\",\"facts\":[],\"messages\":[{\"id\":\"a\",\"text\":\"job failed\",\"do\":\"run status\"},{\"id\":\"b\",\"text\":\"approval pending\"}]}",
+      "warnings": ["job failed; run status", "approval pending"]
+    },
+    {
+      "name": "bad json shows fallback",
+      "code": 1,
+      "stdout": "{not-json",
+      "warnings": ["omp-automation status did not answer"]
+    },
+    {
+      "name": "crash shows fallback",
+      "code": 70,
+      "stdout": "{\"code\":70,\"error\":\"boom\"}",
+      "warnings": ["omp-automation status did not answer"]
+    },
+    {
+      "name": "timeout shows fallback",
+      "code": 0,
+      "delay_ms": 2500,
+      "stdout": "{\"format\":1,\"program\":\"omp-automation\",\"state\":\"ok\",\"facts\":[],\"messages\":[]}",
+      "warnings": ["omp-automation status did not answer"]
+    }
+  ],
+  "live": {
+    "session_id": "sess-target-1",
+    "default_message": { "id": "msg-1", "lease": "lease-1", "text": "from default" },
+    "session_message": { "id": "msg-2", "lease": "lease-2", "text": "from target" },
+    "done_result": "{\"status\":\"delivered\"}"
+  }
+}

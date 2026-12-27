@@ -1,0 +1,15 @@
+{
+  "status": {"format":1,"program":"omp-automation","state":"ok","messages":[]},
+  "invalid": [
+    [["status"],78,"--config"],
+    [["--config","missing.yml","list"],78,"missing.yml"],
+    [["--config","bad.yml","list"],78,"surprise"],
+    [["--config","config.yml","answer"],64,"answer"],
+    [["--config","config.yml","log","--last","-1"],64,"--last"],
+    [["--config","config.yml","check","broken.yml"],78,"line 6"],
+    [["--config","config.yml","check","past.yml"],78,"line 5"],
+    [["--config","config.yml","trigger","next","{\"type\":\"at\",\"at\":\"2000-01-01T00:00:00Z\"}"],78,"at"]
+  ],
+  "message": {"chat":"example","text":"hello","empty":75,"result":{"received":true}},
+  "cadence": {"trigger":{"type":"every","every":"5m"},"last":"2026-01-01T00:00:00Z","now":"2026-01-01T00:07:00Z","next":"2026-01-01T00:10:00.000Z"}
+}
